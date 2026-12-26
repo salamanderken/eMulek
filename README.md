@@ -9,6 +9,7 @@
     <img src="https://img.shields.io/badge/Kodi-19%2B%20(Matrix%20%7C%20Nexus%20%7C%20Omega)-17b2e7?style=flat-square&logo=kodi&logoColor=white" alt="Kodi 19+" />
     <img src="https://img.shields.io/badge/Python-3.x%20(puro)-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow?style=flat-square" alt="MIT License" /></a>
+    <a href="https://ko-fi.com/emulek"><img src="https://img.shields.io/badge/Ko--fi-Apoya%20eMulek-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white" alt="Apoya eMulek en Ko-fi" /></a>
   </p>
 </div>
 
@@ -116,6 +117,10 @@ https://salamanderken.github.io/eMulek/
 - **Poco espacio en Android TV / Fire TV**: Activa la limpieza automática al detener o pulsa **Limpiar archivos .part ahora** en Ajustes o en la web local.
 
 ---
+
+## Apoyar el proyecto
+
+Si **eMulek** te resulta útil y quieres apoyar su desarrollo, puedes invitarme a un café en [Ko-fi](https://ko-fi.com/emulek) ☕ (sin necesidad de registrarse).
 
 ## Historial de cambios
 
