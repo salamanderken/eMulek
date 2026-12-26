@@ -6,6 +6,20 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.20 (2026-12-26)
+- **Conservación garantizada del puerto `4662` (`HighID`) al cambiar de película:** señalización inmediata `emulek_active_stream` entre invocaciones de Kodi para cerrar el listener anterior en `< 0,5 s` + reintento de `bind(preferred)` hasta `3 s` antes de caer a un puerto efímero.
+- **Tope de adelanto previo a la parte 0 (`2 * ED2K_PART_SIZE` ≈ 19,5 MB) y separación `32-bit` / `64-bit` en archivos `> 4 GiB`:** mientras aún no haya llegado la cabecera, los pares sin parte 0 solo adelantan la parte 1; además, el prefetch del final (`EOF > 4 GiB`) espera a completar los primeros `16 MB` y nunca mezcla bloques `< 4 GiB` en paquetes `OP_REQUESTPARTS_I64`.
+
+## `plugin.video.emulek` — v0.1.19 (2026-12-26)
+- **TCP plano sin sobrecarga de CPU en Android TV (con fallback automático a RC4):** en Android 7+ el namespace Bionic bloquea `dlopen("/system/lib/libcrypto.so")`, por lo que cifrar 30+ pares simultáneos en Python saturaba la CPU del Mi Box (`183%`). Ahora se usa TCP plano por defecto (`0%` CPU de cifrado, alcanzando **`30+ MB/s`**) y RC4 únicamente cuando el par lo exige (`RequiresCryptLayer`) o como fallback automático si falla el handshake plano.
+- **Ventana deslizante anti-llenado de disco en Android TV (`low_disk_mode`):** limita la descarga adelantada a `96–320 MiB` por delante del punto de reproducción cuando el archivo completo no cabe con holgura y adelanta el *sparse hole-punching* (`< 750 MiB` libres, desde `48 MiB` reproducidos) para que descargas a `20–30 MB/s` nunca agoten el almacenamiento interno del Mi Box.
+
+## `plugin.video.emulek` — v0.1.18 (2026-12-26)
+- **Corregido bug crítico de protocolo ED2K (`OP_REQUESTFILENAME` vs `ExtReqVer=2`):** anunciábamos `ExtendedRequestsVer=2` en `CT_EMULE_MISCOPTIONS1` pero enviábamos `OP_REQUESTFILENAME` de 16 bytes sin `part_status` ni `complete_sources_count`, provocando que el 95 % de clientes eMule/aMule lanzaran `CInvalidPacket("Wrong size on extended info packet")` y cortaran la conexión antes de procesar `OP_STARTUPLOADREQ` (pasando de `1–2` pares activos a **`22–41` pares simultáneos** y velocidades de varios MB/s).
+- **Portado `BlockRequestDepth` de `amule-org/amule` (`RequestPacing.h`):** pipeline dinámico de bloques (`3` hasta `24` bloques en vuelo según BDP del par) y eliminación del `SO_RCVBUF` fijo de 256 KiB para permitir el auto-escalado de ventana TCP del kernel.
+- **RC4 nativo vía `libcrypto.so`** en Android/Linux (con autodiagnóstico y fallback en Python puro), reduciendo el uso de CPU en Mi Box 4 de `131%` a `32–42%`.
+- **Telemetría de velocidad en vivo** durante la reproducción (`DialogProgressBG`) y modo de espera sin cierre brusco cuando se agota temporalmente el buffer.
+
 ## `plugin.video.emulek` — v0.1.17 (2026-12-26)
 - Parseo de `OP_FILESTATUS` (`0x50`) en el motor autónomo para pedir a cada par únicamente partes que realmente posee (evita bloqueos en `0 kB/s` con `up=1` cuando a un par le falta la parte 0).
 - Mensaje claro en el diálogo de progreso (`Esperando parte 0 (X.X MB de otras partes)`) y `total=X.X MB` en el log cuando se descargan partes adelantadas mientras llega el inicio del archivo.
