@@ -48,17 +48,25 @@ Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** 
 
 ## Instalación en Kodi
 
-### Opción 1: Mediante el repositorio (recomendado, con actualizaciones automáticas)
+### Opción 1: Añadir fuente en el Explorador de archivos (recomendado)
 
-1. Descarga [`repository.emulek-1.0.1.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip).
-2. En Kodi ve a **Ajustes → Add-ons → Instalar desde un archivo .zip** y selecciona `repository.emulek-1.0.1.zip`.
+1. En Kodi ve a **Ajustes → Explorador de archivos → Añadir fuente**.
+2. En `<Ninguno>` introduce exactamente esta dirección y ponle nombre **`eMulek`**:
+
+```text
+https://salamanderken.github.io/eMulek/
+```
+
+> **Importante:** la dirección debe terminar en `.io/eMulek/` (con barra final).
+
 3. *(Asegúrate de tener activado "Orígenes desconocidos" en **Ajustes → Sistema → Add-ons**.)*
-4. Ve a **Instalar desde repositorio → Repositorio eMulek → Add-ons de vídeo → eMulek** e instálalo.
+4. Ve a **Ajustes → Add-ons → Instalar desde un archivo .zip** → elige **eMulek** → selecciona **`repository.emulek-1.0.1.zip`**.
+5. Ve a **Instalar desde repositorio → Repositorio eMulek → Add-ons de vídeo → eMulek** e instálalo.
 
-### Opción 2: Instalación directa del add-on
+### Opción 2: Descarga directa del repositorio o del add-on
 
-1. Descarga [`plugin.video.emulek-0.1.15.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.1.15.zip).
-2. En Kodi ve a **Ajustes → Add-ons → Instalar desde un archivo .zip** y selecciona el archivo.
+- **Repositorio:** descarga [`repository.emulek-1.0.1.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip) e instálalo desde **Instalar desde un archivo .zip**.
+- **Add-on directo:** descarga [`plugin.video.emulek-0.1.15.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.1.15.zip) e instálalo desde **Instalar desde un archivo .zip**.
 
 ---
 
