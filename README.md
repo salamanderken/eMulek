@@ -1,15 +1,118 @@
-# Repositorio Kodi de eMulek
+<div align="center">
+  <img src="repository.emulek/icon.png" alt="eMulek Logo" width="140" />
+  <h1>eMulek</h1>
+  <p><strong>Streaming directo de enlaces <code>ed2k://</code> en Kodi 19+ sin instalar aMule aparte.</strong></p>
 
-Repositorio oficial de Kodi (19+) para instalar y mantener actualizado **eMulek** (`plugin.video.emulek`).
+  <p>
+    <a href="https://github.com/salamanderken/eMulek/releases"><img src="https://img.shields.io/badge/plugin-v0.1.15-2ea44f?style=flat-square" alt="Plugin v0.1.15" /></a>
+    <a href="https://github.com/salamanderken/eMulek/raw/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip"><img src="https://img.shields.io/badge/repository-v1.0.1-0969da?style=flat-square" alt="Repository v1.0.1" /></a>
+    <img src="https://img.shields.io/badge/Kodi-19%2B%20(Matrix%20%7C%20Nexus%20%7C%20Omega)-17b2e7?style=flat-square&logo=kodi&logoColor=white" alt="Kodi 19+" />
+    <img src="https://img.shields.io/badge/Python-3.x%20(puro)-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow?style=flat-square" alt="MIT License" /></a>
+  </p>
+</div>
+
+---
+
+## ¿Qué es eMulek?
+
+**eMulek** (`plugin.video.emulek`) es un add-on de vídeo para **Kodi 19+** (Android TV, Fire TV, Windows, Linux) inspirado en Torrenter/Elementum que permite reproducir enlaces `ed2k://` al vuelo mediante un **motor ED2K autónomo en Python puro** (sin dependencias externas) o conectándose opcionalmente a un `amuled` externo.
+
+Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** para instalar y mantener actualizado el add-on automáticamente desde tu TV.
+
+---
+
+## Características principales
+
+- **Motor ED2K autónomo en Python puro** — ideal para Android TV / Fire TV ARM64.
+  - Ofuscación **RC4 CryptLayer** bidireccional (TCP drop1024 y UDP sin drop).
+  - Búsqueda de fuentes en **servidores ED2K** (`server.met` automático), búsqueda global UDP y **Source Exchange v1/v2**.
+  - **Cliente Kad2 descentralizado** (`nodes.dat` v1/v2/v3 con caché local) para encontrar fuentes extra sin depender solo de servidores.
+  - **UPnP IGD automático** para intentar obtener **HighID** (TCP `4662` / UDP `4672` configurables).
+  - Soporte para archivos grandes (`>4 GiB`), descompresión `zlib` multipaquete y liberación *sparse* automática en dispositivos con poco espacio libre.
+- **Proxy HTTP local con bloqueo por `Range` (`206 Partial Content`)** — prioriza los bloques donde adelantas la reproducción.
+- **Web remota local + código QR en pantalla** — pega enlaces individuales o temporadas completas (multilínea) desde el móvil sin usar el mando de la TV.
+- **Modo `amuled` externo opcional** — compatible con `amulecmd` si ya tienes aMule corriendo en un NAS o servidor.
+- **Limpieza integrada** — borrado de archivos `.part` y `.part.met` al iniciar, al detener o manualmente desde el menú, Ajustes o la web local.
+
+---
+
+## Descarga rápida
+
+| Componente | Versión | Descarga |
+| --- | --- | --- |
+| **Repositorio eMulek** (recomendado) | `1.0.1` | [`repository.emulek-1.0.1.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip) |
+| **Add-on eMulek** (instalación directa) | `0.1.15` | [`plugin.video.emulek-0.1.15.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.1.15.zip) |
+
+---
 
 ## Instalación en Kodi
 
+### Opción 1: Mediante el repositorio (recomendado, con actualizaciones automáticas)
+
 1. Descarga [`repository.emulek-1.0.1.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip).
-2. En Kodi: **Ajustes → Add-ons → Instalar desde un archivo .zip** y selecciona `repository.emulek-1.0.1.zip`.
-3. Ve a **Instalar desde repositorio → Repositorio eMulek → Add-ons de vídeo → eMulek** e instálalo.
+2. En Kodi ve a **Ajustes → Add-ons → Instalar desde un archivo .zip** y selecciona `repository.emulek-1.0.1.zip`.
+3. *(Asegúrate de tener activado "Orígenes desconocidos" en **Ajustes → Sistema → Add-ons**.)*
+4. Ve a **Instalar desde repositorio → Repositorio eMulek → Add-ons de vídeo → eMulek** e instálalo.
 
-## URLs del repositorio
+### Opción 2: Instalación directa del add-on
 
-- `addons.xml`: `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/addons.xml`
-- `addons.xml.md5`: `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/addons.xml.md5`
-- `datadir`: `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/`
+1. Descarga [`plugin.video.emulek-0.1.15.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.1.15.zip).
+2. En Kodi ve a **Ajustes → Add-ons → Instalar desde un archivo .zip** y selecciona el archivo.
+
+---
+
+## Puertos por defecto
+
+| Servicio | Puerto | Protocolo | Configurable |
+| --- | :---: | :---: | :---: |
+| Proxy HTTP local (`Range`) | `65220` | TCP (`127.0.0.1`) | Sí |
+| Web local + QR | `65221` | TCP (`0.0.0.0`) | Sí |
+| ED2K entrante (HighID) | `4662` | TCP | Sí |
+| Kad2 (búsqueda de fuentes) | `4672` | UDP | Sí |
+
+---
+
+## Estructura del repositorio
+
+```text
+.
+├── repo/
+│   ├── addons.xml
+│   ├── addons.xml.md5
+│   └── zips/
+│       ├── plugin.video.emulek/
+│       │   └── plugin.video.emulek-0.1.15.zip
+│       └── repository.emulek/
+│           └── repository.emulek-1.0.1.zip
+├── repository.emulek/
+│   ├── addon.xml
+│   └── icon.png
+├── CHANGELOG.md
+├── LICENSE
+└── README.md
+```
+
+### URLs internas de Kodi
+
+- **Info:** `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/addons.xml`
+- **Checksum:** `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/addons.xml.md5`
+- **Datadir:** `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/`
+
+---
+
+## Solución de problemas
+
+- ***"No se pudo conectar al repositorio"***: Si tenías instalada la versión `1.0.0`, instala `repository.emulek-1.0.1.zip` encima y reinicia Kodi para limpiar la caché del repositorio.
+- **Estado `LowID`**: Si tu router tiene doble NAT (IP WAN privada `192.168.x.x`), UPnP solo abrirá el puerto en el router secundario. Abre el puerto TCP `4662` y UDP `4672` hacia tu dispositivo en el router principal.
+- **Poco espacio en Android TV / Fire TV**: Activa la limpieza automática al detener o pulsa **Limpiar archivos .part ahora** en Ajustes o en la web local.
+
+---
+
+## Historial de cambios
+
+Consulta [CHANGELOG.md](CHANGELOG.md) para ver todas las versiones y mejoras.
+
+## Licencia
+
+Distribuido bajo licencia [MIT](LICENSE) — © 2026 **kenyto**.
