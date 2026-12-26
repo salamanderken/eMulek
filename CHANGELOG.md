@@ -6,6 +6,12 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.24 (2026-12-27)
+- Etiquetas visuales y contadores de tipo (**eMule / Torrent / Magnet**) en el historial, tanto en la **Web UI** como en **Kodi**.
+
+## `plugin.video.emulek` — v0.1.23 (2026-12-27)
+- Soporte completo en la **Web UI** para pegar enlaces `magnet:?` y subir archivos `.torrent` directamente (`/api/torrent`).
+
 ## `plugin.video.emulek` — v0.1.22 (2026-12-27)
 - **Motor BitTorrent en Python puro integrado (`.torrent` y enlaces `magnet:`):**
   - Parser bencode y `.torrent`, trackers HTTP/UDP, motor TCP BEP 3 con verificación SHA-1.
