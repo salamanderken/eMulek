@@ -6,6 +6,10 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.17 (2026-12-26)
+- Parseo de `OP_FILESTATUS` (`0x50`) en el motor autónomo para pedir a cada par únicamente partes que realmente posee (evita bloqueos en `0 kB/s` con `up=1` cuando a un par le falta la parte 0).
+- Mensaje claro en el diálogo de progreso (`Esperando parte 0 (X.X MB de otras partes)`) y `total=X.X MB` en el log cuando se descargan partes adelantadas mientras llega el inicio del archivo.
+
 ## `plugin.video.emulek` — v0.1.16 (2026-12-26)
 - Persistencia de rangos descargados del motor autónomo en `.part.ranges.json` para reanudar descargas y streaming al instante tras pausar, reiniciar o cambiar de episodio.
 
