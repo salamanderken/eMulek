@@ -12,10 +12,10 @@
     </extension>
     <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
-        <summary lang="es_ES">Reproduce películas y vídeos directamente desde enlaces ed2k:// de eMule</summary>
-        <summary lang="en_GB">Stream movies and videos directly from eMule ed2k:// links</summary>
-        <description lang="es_ES">Add-on para Kodi estilo Torrenter/Elementum que reproduce vídeos directamente desde enlaces ed2k:// con un motor ED2K autónomo en Python puro (con ofuscación RC4, server.met y Source Exchange v2, ideal para Android TV / Fire TV) o mediante aMule externo, a través de un proxy HTTP local con soporte de Range y web local con QR.</description>
-        <description lang="en_GB">Torrenter/Elementum-style Kodi add-on to stream videos directly from ed2k:// links using a built-in pure-Python ED2K engine (with RC4 obfuscation, server.met, and Source Exchange v2 for Android TV / Fire TV) or an external aMule daemon, served via a local Range-blocking HTTP proxy and QR Web UI.</description>
+        <summary lang="es_ES">Reproduce películas y vídeos directamente desde enlaces ed2k://, magnet: y archivos .torrent</summary>
+        <summary lang="en_GB">Stream movies and videos directly from ed2k://, magnet: links, and .torrent files</summary>
+        <description lang="es_ES">Add-on para Kodi estilo Torrenter/Elementum que reproduce vídeos directamente desde enlaces ed2k://, magnet: y archivos .torrent mediante motores autónomos en Python puro: ED2K (Kad2, ofuscación RC4, server.met, Source Exchange v2) y BitTorrent (BEP 3, DHT BEP 5, ut_metadata BEP 9/10), o mediante aMule externo, con proxy HTTP local Range y web local con QR.</description>
+        <description lang="en_GB">Torrenter/Elementum-style Kodi add-on to stream videos directly from ed2k://, magnet: links, and .torrent files using built-in pure-Python engines: ED2K (Kad2, RC4 obfuscation, server.met, Source Exchange v2) and BitTorrent (BEP 3, DHT BEP 5, ut_metadata BEP 9/10), or an external aMule daemon, served via a local Range-blocking HTTP proxy and QR Web UI.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>
@@ -34,8 +34,8 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="es_ES">Repositorio oficial de eMulek para Kodi</summary>
         <summary lang="en_GB">Official eMulek Kodi Repository</summary>
-        <description lang="es_ES">Instala y mantiene actualizado el add-on eMulek (streaming directo de enlaces ed2k:// con motor autónomo RC4).</description>
-        <description lang="en_GB">Install and automatically update the eMulek add-on (direct ed2k:// streaming).</description>
+        <description lang="es_ES">Instala y mantiene actualizado el add-on eMulek (streaming directo de enlaces ed2k://, magnet: y archivos .torrent en Python puro).</description>
+        <description lang="en_GB">Install and automatically update the eMulek add-on (direct ed2k://, magnet:, and .torrent streaming in pure Python).</description>
         <platform>all</platform>
         <assets>
             <icon>icon.png</icon>

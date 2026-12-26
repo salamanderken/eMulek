@@ -1,7 +1,7 @@
 <div align="center">
   <img src="repository.emulek/icon.png" alt="eMulek Logo" width="140" />
   <h1>eMulek</h1>
-  <p><strong>Streaming directo de enlaces <code>ed2k://</code> en Kodi 19+ sin instalar aMule aparte.</strong></p>
+  <p><strong>Streaming directo de enlaces <code>ed2k://</code>, <code>magnet:</code> y archivos <code>.torrent</code> en Kodi 19+.</strong></p>
 
   <p>
     <a href="https://github.com/salamanderken/eMulek/releases"><img src="https://img.shields.io/badge/plugin-v0.1.25-2ea44f?style=flat-square" alt="Plugin v0.1.25" /></a>
@@ -17,7 +17,7 @@
 
 ## ¿Qué es eMulek?
 
-**eMulek** (`plugin.video.emulek`) es un add-on de vídeo para **Kodi 19+** (Android TV, Fire TV, Windows, Linux) inspirado en Torrenter/Elementum que permite reproducir enlaces `ed2k://` al vuelo mediante un **motor ED2K autónomo en Python puro** (sin dependencias externas) o conectándose opcionalmente a un `amuled` externo.
+**eMulek** (`plugin.video.emulek`) es un add-on de vídeo para **Kodi 19+** (Android TV, Fire TV, Windows, Linux) inspirado en Torrenter/Elementum que permite reproducir enlaces **`ed2k://`**, **`magnet:`** y archivos **`.torrent`** al vuelo mediante motores autónomos en Python puro (sin dependencias externas) o conectándose opcionalmente a un `amuled` externo.
 
 Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** para instalar y mantener actualizado el add-on automáticamente desde tu TV.
 
@@ -31,8 +31,12 @@ Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** 
   - **Cliente Kad2 descentralizado** (`nodes.dat` v1/v2/v3 con caché local) para encontrar fuentes extra sin depender solo de servidores.
   - **UPnP IGD automático** para intentar obtener **HighID** (TCP `4662` / UDP `4672` configurables).
   - Soporte para archivos grandes (`>4 GiB`), descompresión `zlib` multipaquete y liberación *sparse* automática en dispositivos con poco espacio libre.
+- **Motor BitTorrent autónomo en Python puro** — reproduce enlaces `magnet:` y archivos `.torrent` directamente sin apps externas.
+  - Parser `bencode` y `.torrent`, trackers HTTP/UDP y motor TCP **BEP 3** con verificación SHA-1.
+  - Descarga de metadatos `ut_metadata` (**BEP 9/10**) y descubrimiento descentralizado de pares vía **DHT (BEP 5)**.
+  - Liberación *sparse* automática en dispositivos con poco espacio libre (*low-disk hole-punch*).
 - **Proxy HTTP local con bloqueo por `Range` (`206 Partial Content`)** — prioriza los bloques donde adelantas la reproducción.
-- **Web remota local + código QR en pantalla** — pega enlaces individuales o temporadas completas (multilínea) desde el móvil sin usar el mando de la TV.
+- **Web remota local + código QR en pantalla** — pega enlaces `ed2k://` o `magnet:` (individuales o multilínea) o sube archivos `.torrent` desde el móvil sin usar el mando de la TV. Etiquetas y contadores **eMule / Torrent / Magnet** en el historial.
 - **Modo `amuled` externo opcional** — compatible con `amulecmd` si ya tienes aMule corriendo en un NAS o servidor.
 - **Limpieza integrada** — borrado de archivos `.part` y `.part.met` al iniciar, al detener o manualmente desde el menú, Ajustes o la web local.
 
