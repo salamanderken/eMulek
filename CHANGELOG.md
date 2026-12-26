@@ -6,6 +6,9 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.16 (2026-12-26)
+- Persistencia de rangos descargados del motor autónomo en `.part.ranges.json` para reanudar descargas y streaming al instante tras pausar, reiniciar o cambiar de episodio.
+
 ## `plugin.video.emulek` — v0.1.15 (2026-12-26)
 - **Cliente Kad2 en Python puro** para búsqueda descentralizada de fuentes (`nodes.dat` v1/v2/v3 con caché local, `KADEMLIA2_REQ`, `KADEMLIA2_SEARCH_SOURCE_REQ`, `KADEMLIA2_SEARCH_RES` y cifrado UDP RC4).
 - Nuevos ajustes para activar/desactivar Kad2 y configurar el puerto UDP (`4672`).
