@@ -6,6 +6,9 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.25 (2026-12-27)
+- Corregida la codificación de URL (*percent-encoding*) del nombre de archivo en `LocalStreamProxy` para evitar fallos de reproducción en `CCurlFile` de Kodi con nombres con espacios o caracteres especiales.
+
 ## `plugin.video.emulek` — v0.1.24 (2026-12-27)
 - Etiquetas visuales y contadores de tipo (**eMule / Torrent / Magnet**) en el historial, tanto en la **Web UI** como en **Kodi**.
 
