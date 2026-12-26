@@ -6,6 +6,13 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.22 (2026-12-27)
+- **Motor BitTorrent en Python puro integrado (`.torrent` y enlaces `magnet:`):**
+  - Parser bencode y `.torrent`, trackers HTTP/UDP, motor TCP BEP 3 con verificación SHA-1.
+  - Parser de enlaces `magnet:` y descarga de metadatos `ut_metadata` (BEP 9/10).
+  - Descubrimiento descentralizado de pares vía **DHT (BEP 5)** en Python puro.
+  - Liberación *sparse* para bajo espacio en disco (*low-disk hole-punch*) y reproducción directa desde Kodi y la Web UI.
+
 ## `plugin.video.emulek` — v0.1.20 (2026-12-26)
 - **Conservación garantizada del puerto `4662` (`HighID`) al cambiar de película:** señalización inmediata `emulek_active_stream` entre invocaciones de Kodi para cerrar el listener anterior en `< 0,5 s` + reintento de `bind(preferred)` hasta `3 s` antes de caer a un puerto efímero.
 - **Tope de adelanto previo a la parte 0 (`2 * ED2K_PART_SIZE` ≈ 19,5 MB) y separación `32-bit` / `64-bit` en archivos `> 4 GiB`:** mientras aún no haya llegado la cabecera, los pares sin parte 0 solo adelantan la parte 1; además, el prefetch del final (`EOF > 4 GiB`) espera a completar los primeros `16 MB` y nunca mezcla bloques `< 4 GiB` en paquetes `OP_REQUESTPARTS_I64`.
