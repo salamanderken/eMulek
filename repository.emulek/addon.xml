@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.emulek" name="Repositorio eMulek" version="1.0.1" provider-name="kenyto">
+    <extension point="xbmc.addon.repository" name="Repositorio eMulek">
+        <dir>
+            <info compressed="false">https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/addons.xml</info>
+            <checksum>https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/addons.xml.md5</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="es_ES">Repositorio oficial de eMulek para Kodi</summary>
+        <summary lang="en_GB">Official eMulek Kodi Repository</summary>
+        <description lang="es_ES">Instala y mantiene actualizado el add-on eMulek (streaming directo de enlaces ed2k:// con motor autónomo RC4).</description>
+        <description lang="en_GB">Install and automatically update the eMulek add-on (direct ed2k:// streaming).</description>
+        <platform>all</platform>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
