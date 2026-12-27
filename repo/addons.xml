@@ -2,7 +2,7 @@
 <addons>
 <addon id="plugin.video.emulek"
        name="eMulek"
-       version="0.1.26"
+       version="0.1.27"
        provider-name="kenyto">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
