@@ -6,6 +6,16 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.28 (2026-12-27)
+- **Soporte para enlaces y hashes AceStream** vía motor externo **Ace Stream Engine** (API HTTP puerto `6878`), compatible con Windows, Linux y Android TV.
+- Nuevo módulo `resources/lib/acestream.py` con parser de enlaces `acestream://<40-hex>`, URLs `/ace/getstream?id=...`, `/ace/manifest.m3u8?id=...` y **hashes sueltos de 40 caracteres hex** (con soporte multilínea y deduplicación).
+- Nueva categoría en Ajustes **«AceStream (Externo)»** (URL del motor, formato **MPEG-TS / HLS**, timeout y botón de prueba de conexión) y opción **«Probar conexión Ace Stream Engine»** en el menú principal.
+- Reproducción en Kodi con telemetría en segundo plano (`speed_down`, pares) y parada automática (`method=stop`) al finalizar el vídeo.
+- Soporte completo en la **Web local** (pegar enlaces o hashes AceStream, contador, filtro y etiqueta `AceStream` en el historial).
+
+## `plugin.video.emulek` — v0.1.27 (2026-12-27)
+- Añadida opción de limpieza de archivos `.torrent` guardados en Kodi y en la Web UI.
+
 ## `plugin.video.emulek` — v0.1.26 (2026-12-27)
 - Añadida la opción **«Invítame a un café (Ko-fi)»** al final del menú principal de Kodi, con diálogo QR hacia `https://ko-fi.com/emulek`.
 - Actualizada la descripción del add-on (`addon.xml`) y del repositorio para reflejar el soporte de **BitTorrent (`magnet:` y `.torrent`)** junto a `ed2k://`.

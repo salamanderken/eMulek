@@ -2,7 +2,7 @@
 <addons>
 <addon id="plugin.video.emulek"
        name="eMulek"
-       version="0.1.27"
+       version="0.1.28"
        provider-name="kenyto">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -12,10 +12,10 @@
     </extension>
     <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
-        <summary lang="es_ES">Reproduce películas y vídeos directamente desde enlaces ed2k://, magnet: y archivos .torrent</summary>
-        <summary lang="en_GB">Stream movies and videos directly from ed2k://, magnet: links, and .torrent files</summary>
-        <description lang="es_ES">Add-on para Kodi estilo Torrenter/Elementum que reproduce vídeos directamente desde enlaces ed2k://, magnet: y archivos .torrent mediante motores autónomos en Python puro: ED2K (Kad2, ofuscación RC4, server.met, Source Exchange v2) y BitTorrent (BEP 3, DHT BEP 5, ut_metadata BEP 9/10), o mediante aMule externo, con proxy HTTP local Range y web local con QR.</description>
-        <description lang="en_GB">Torrenter/Elementum-style Kodi add-on to stream videos directly from ed2k://, magnet: links, and .torrent files using built-in pure-Python engines: ED2K (Kad2, RC4 obfuscation, server.met, Source Exchange v2) and BitTorrent (BEP 3, DHT BEP 5, ut_metadata BEP 9/10), or an external aMule daemon, served via a local Range-blocking HTTP proxy and QR Web UI.</description>
+        <summary lang="es_ES">Reproduce vídeos desde enlaces ed2k://, magnet:, archivos .torrent y AceStream</summary>
+        <summary lang="en_GB">Stream videos from ed2k://, magnet: links, .torrent files, and AceStream</summary>
+        <description lang="es_ES">Add-on para Kodi estilo Torrenter/Elementum que reproduce vídeos directamente desde enlaces ed2k://, magnet:, archivos .torrent y enlaces/hashes AceStream (vía Ace Stream Engine externo HTTP) mediante motores autónomos en Python puro: ED2K (Kad2, ofuscación RC4, server.met, Source Exchange v2) y BitTorrent (BEP 3, DHT BEP 5, ut_metadata BEP 9/10), o mediante aMule externo, con proxy HTTP local Range y web local con QR.</description>
+        <description lang="en_GB">Torrenter/Elementum-style Kodi add-on to stream videos directly from ed2k://, magnet: links, .torrent files, and AceStream links/hashes (via external Ace Stream Engine HTTP API) using built-in pure-Python engines: ED2K (Kad2, RC4 obfuscation, server.met, Source Exchange v2) and BitTorrent (BEP 3, DHT BEP 5, ut_metadata BEP 9/10), or an external aMule daemon, served via a local Range-blocking HTTP proxy and QR Web UI.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>
