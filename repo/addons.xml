@@ -14,8 +14,8 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="es_ES">Reproduce vídeos desde enlaces ed2k://, magnet:, archivos .torrent y AceStream</summary>
         <summary lang="en_GB">Stream videos from ed2k://, magnet: links, .torrent files, and AceStream</summary>
-        <description lang="es_ES">Add-on para Kodi estilo Torrenter/Elementum que reproduce vídeos directamente desde enlaces ed2k://, magnet:, archivos .torrent y enlaces/hashes AceStream (vía Ace Stream Engine externo HTTP) mediante motores autónomos en Python puro: ED2K (Kad2, ofuscación RC4, server.met, Source Exchange v2) y BitTorrent (BEP 3, DHT BEP 5, ut_metadata BEP 9/10), o mediante aMule externo, con proxy HTTP local Range y web local con QR.</description>
-        <description lang="en_GB">Torrenter/Elementum-style Kodi add-on to stream videos directly from ed2k://, magnet: links, .torrent files, and AceStream links/hashes (via external Ace Stream Engine HTTP API) using built-in pure-Python engines: ED2K (Kad2, RC4 obfuscation, server.met, Source Exchange v2) and BitTorrent (BEP 3, DHT BEP 5, ut_metadata BEP 9/10), or an external aMule daemon, served via a local Range-blocking HTTP proxy and QR Web UI.</description>
+        <description lang="es_ES">Add-on para Kodi estilo Torrenter/Elementum centrado en enlaces ed2k:// de eMule (también compatible con magnet:, .torrent y AceStream). Motores autónomos en Python puro: ED2K (Kad2, ofuscación RC4, server.met, Source Exchange v2) y BitTorrent (BEP 3, DHT BEP 5, PEX, ut_metadata BEP 9/10), o aMule externo. Optimizado para dispositivos con poco almacenamiento (Android TV / Fire TV / Mi Box) mediante ventana deslizante y liberación automática de espacio ya reproducido, con proxy HTTP local Range y web local con QR.</description>
+        <description lang="en_GB">Torrenter/Elementum-style Kodi add-on focused on eMule ed2k:// links (also supports magnet:, .torrent, and AceStream). Built-in pure-Python engines: ED2K (Kad2, RC4 obfuscation, server.met, Source Exchange v2) and BitTorrent (BEP 3, DHT BEP 5, PEX, ut_metadata BEP 9/10), or external aMule. Optimized for low-storage devices (Android TV / Fire TV / Mi Box) with a sliding download window and automatic sparse space reclamation, plus a local Range-blocking HTTP proxy and QR Web UI.</description>
         <platform>all</platform>
         <license>MIT</license>
         <assets>
@@ -34,8 +34,8 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="es_ES">Repositorio oficial de eMulek para Kodi</summary>
         <summary lang="en_GB">Official eMulek Kodi Repository</summary>
-        <description lang="es_ES">Instala y mantiene actualizado el add-on eMulek: streaming directo de enlaces ed2k:// de eMule en Python puro (también compatible con magnet:, .torrent y AceStream).</description>
-        <description lang="en_GB">Install and automatically update the eMulek add-on: direct eMule ed2k:// streaming in pure Python (also supports magnet:, .torrent, and AceStream).</description>
+        <description lang="es_ES">Instala y mantiene actualizado el add-on eMulek: streaming directo de enlaces ed2k:// de eMule en Python puro, optimizado para dispositivos con poco almacenamiento (también compatible con magnet:, .torrent y AceStream).</description>
+        <description lang="en_GB">Install and automatically update the eMulek add-on: direct eMule ed2k:// streaming in pure Python, optimized for low-storage devices (also supports magnet:, .torrent, and AceStream).</description>
         <platform>all</platform>
         <assets>
             <icon>icon.png</icon>

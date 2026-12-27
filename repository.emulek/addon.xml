@@ -10,8 +10,8 @@
     <extension point="xbmc.addon.metadata">
         <summary lang="es_ES">Repositorio oficial de eMulek para Kodi</summary>
         <summary lang="en_GB">Official eMulek Kodi Repository</summary>
-        <description lang="es_ES">Instala y mantiene actualizado el add-on eMulek: streaming directo de enlaces ed2k:// de eMule en Python puro (también compatible con magnet:, .torrent y AceStream).</description>
-        <description lang="en_GB">Install and automatically update the eMulek add-on: direct eMule ed2k:// streaming in pure Python (also supports magnet:, .torrent, and AceStream).</description>
+        <description lang="es_ES">Instala y mantiene actualizado el add-on eMulek: streaming directo de enlaces ed2k:// de eMule en Python puro, optimizado para dispositivos con poco almacenamiento (también compatible con magnet:, .torrent y AceStream).</description>
+        <description lang="en_GB">Install and automatically update the eMulek add-on: direct eMule ed2k:// streaming in pure Python, optimized for low-storage devices (also supports magnet:, .torrent, and AceStream).</description>
         <platform>all</platform>
         <assets>
             <icon>icon.png</icon>

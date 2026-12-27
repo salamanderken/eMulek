@@ -17,7 +17,7 @@
 
 ## ¿Qué es eMulek?
 
-**eMulek** (`plugin.video.emulek`) es un add-on de vídeo para **Kodi 19+** (Android TV, Fire TV, Windows, Linux) inspirado en Torrenter/Elementum centrado en la reproducción directa de enlaces **`ed2k://` de eMule** mediante un motor ED2K autónomo en Python puro (sin instalar aMule aparte), además de soporte opcional para `amuled` externo. También permite abrir enlaces **`magnet:`**, archivos **`.torrent`** y enlaces/hashes **`AceStream`**.
+**eMulek** (`plugin.video.emulek`) es un add-on de vídeo para **Kodi 19+** (Android TV, Fire TV, Windows, Linux) inspirado en Torrenter/Elementum centrado en la reproducción directa de enlaces **`ed2k://` de eMule** mediante un motor ED2K autónomo en Python puro (sin instalar aMule aparte), además de soporte opcional para `amuled` externo. Está **optimizado para dispositivos con poco almacenamiento** (Android TV / Fire TV / Xiaomi Mi Box) mediante ventana deslizante y liberación automática de espacio ya reproducido, y también permite abrir enlaces **`magnet:`**, archivos **`.torrent`** y enlaces/hashes **`AceStream`**.
 
 Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** para instalar y mantener actualizado el add-on automáticamente desde tu TV.
 
@@ -25,6 +25,9 @@ Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** 
 
 ## Características principales
 
+- **Optimizado para dispositivos con poco disco duro / almacenamiento** (Android TV, Fire TV, Xiaomi Mi Box):
+  - **Ventana deslizante** que limita la descarga adelantada cuando el archivo completo no cabe con holgura.
+  - **Liberación *sparse* automática (`fallocate PUNCH_HOLE`)** de las partes ya reproducidas en almacenamiento interno `ext4`, evitando llenar el dispositivo incluso con películas grandes (`>4 GiB`).
 - **Motor ED2K autónomo en Python puro** — ideal para Android TV / Fire TV ARM64.
   - Ofuscación **RC4 CryptLayer** bidireccional (TCP drop1024 y UDP sin drop).
   - Búsqueda de fuentes en **servidores ED2K** (`server.met` automático), búsqueda global UDP y **Source Exchange v1/v2**.
