@@ -6,6 +6,10 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.26 (2026-12-27)
+- Añadida la opción **«Invítame a un café (Ko-fi)»** al final del menú principal de Kodi, con diálogo QR hacia `https://ko-fi.com/emulek`.
+- Actualizada la descripción del add-on (`addon.xml`) y del repositorio para reflejar el soporte de **BitTorrent (`magnet:` y `.torrent`)** junto a `ed2k://`.
+
 ## `plugin.video.emulek` — v0.1.25 (2026-12-27)
 - Corregida la codificación de URL (*percent-encoding*) del nombre de archivo en `LocalStreamProxy` para evitar fallos de reproducción en `CCurlFile` de Kodi con nombres con espacios o caracteres especiales.
 
