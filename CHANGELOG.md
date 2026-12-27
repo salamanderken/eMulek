@@ -6,6 +6,10 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.31 (2026-12-27)
+- **BitTorrent con conexiones TCP entrantes:** añadido `_accept_loop`, mapeo UPnP y nuevos ajustes `bt_tcp_port` / `bt_upnp`.
+- Actualizada la descripción del add-on (`addon.xml`) y del repositorio para mencionar **AceStream** manteniendo el foco en enlaces `ed2k://`.
+
 ## `plugin.video.emulek` — v0.1.30 (2026-12-27)
 - **BitTorrent más rápido y resiliente:** arranque paralelo de trackers y DHT con callback en streaming (`on_peers`) y soporte de **PEX (BEP 10/11)** para intercambiar pares directamente.
 
