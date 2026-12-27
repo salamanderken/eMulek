@@ -6,6 +6,9 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.30 (2026-12-27)
+- **BitTorrent más rápido y resiliente:** arranque paralelo de trackers y DHT con callback en streaming (`on_peers`) y soporte de **PEX (BEP 10/11)** para intercambiar pares directamente.
+
 ## `plugin.video.emulek` — v0.1.29 (2026-12-27)
 - **Carga diferida (*lazy imports*) en `plugin.py`:** al abrir el menú de eMulek o arrancar `service.py` ya no se importan `ed2k_engine`, `bt_engine`, `kad`, `upnp`, `http_proxy`, `qrcode_gen`, `torrent`, `acestream` ni `amule_client` hasta que realmente se necesitan. Evita bloqueos de `importlib` / `DialogBusy` en Android TV y hace que el arranque/cierre de `service.py` y la apertura del menú sean instantáneos.
 
