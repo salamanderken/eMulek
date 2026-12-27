@@ -6,6 +6,10 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.34 (2026-12-27)
+- **Gestión del historial en Kodi y Web UI:** opción para **eliminar enlaces individuales** (`history_delete` / menú contextual y `/api/history/delete`) y **vaciar el historial completo** (`history_clear` y `/api/history/clear`).
+- Actualizada la descripción dentro del add-on (`addon.xml`) y del repositorio para destacar la **optimización para dispositivos con poco almacenamiento** (Android TV / Fire TV / Mi Box).
+
 ## `plugin.video.emulek` — v0.1.33 (2026-12-27)
 - **Eliminado crash nativo de Kodi (`CPythonInvoker::stop` / `PyEval_ReleaseThread`) al adelantar o salir al menú:** el ciclo de vida de los motores (`Ed2kEngine`, `TorrentEngine`, `LocalStreamProxy` y telemetría) se aloja ahora en el servicio persistente `service.py`, de modo que `default.py` finaliza siempre con `0` hilos en segundo plano.
 - **Saltos adelante y atrás instantáneos sin cortes en BitTorrent y ED2K:**
