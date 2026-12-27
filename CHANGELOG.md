@@ -6,6 +6,18 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.1.33 (2026-12-27)
+- **Eliminado crash nativo de Kodi (`CPythonInvoker::stop` / `PyEval_ReleaseThread`) al adelantar o salir al menú:** el ciclo de vida de los motores (`Ed2kEngine`, `TorrentEngine`, `LocalStreamProxy` y telemetría) se aloja ahora en el servicio persistente `service.py`, de modo que `default.py` finaliza siempre con `0` hilos en segundo plano.
+- **Saltos adelante y atrás instantáneos sin cortes en BitTorrent y ED2K:**
+  - `http_proxy.py`: control de generación de peticiones `Range` (`claim_request` / `is_latest_request`, respetando sondas EOF de `Cues` MKV) para que conexiones antiguas de `CFileCache` no pisen el offset del nuevo salto, más reintento/fallback a puerto efímero si `65220` sigue cerrándose.
+  - `bt_engine.py`: cancelación inmediata (`MSG_CANCEL` + `_seek_generation`) de bloques antiguos al saltar, foco de todos los pares en `start_piece` hasta verificarla, modo *endgame* (`1,5 s`) para piezas grandes (`4 MiB`), pipeline de `24` bloques/par y purga automática de `_worker_threads`.
+  - `ed2k_engine.py`: liberación inmediata de bloques `_in_flight` lejanos en `prioritize_offset()` al saltar `>= 2 MiB`.
+  - `plugin.py`: espera real de arranque (`_wait_for_playback_start` hasta `20 s`), tolerancia a microcortes en *seek*, `|connection-timeout=60` para `CCurlFile` y uso de `InfoTagVideo` en Kodi 20+.
+
+## `plugin.video.emulek` — v0.1.32 (2026-12-27)
+- **Estabilidad al arrancar / actualizar en Kodi:** carga *lazy* de `xbmcaddon.Addon()` en `plugin.py` (`_LazyAddon`) para evitar `RuntimeError: Unknown addon id 'plugin.video.emulek'` durante actualizaciones automáticas en segundo plano.
+- **Servicio más robusto (`service.py`):** espera con reintentos si el add-on se está actualizando, `try/except OSError` con reintentos al iniciar la web local (puerto `65221`) y protección en la limpieza al inicio.
+
 ## `plugin.video.emulek` — v0.1.31 (2026-12-27)
 - **BitTorrent con conexiones TCP entrantes:** añadido `_accept_loop`, mapeo UPnP y nuevos ajustes `bt_tcp_port` / `bt_upnp`.
 - Actualizada la descripción del add-on (`addon.xml`) y del repositorio para mencionar **AceStream** manteniendo el foco en enlaces `ed2k://`.
