@@ -30,7 +30,7 @@ Para torrents siempre han existido opciones como Elementum o Torrenter, pero par
 - **Sin instalar aMule aparte (Python puro):** motor ED2K completo integrado en el propio add-on (sin binarios compilados ni servidores externos). Funciona en cualquier **Kodi 19+** (Android TV, Fire TV, Windows, Linux) con `Kad2`, `RC4`, `server.met`, *Source Exchange* v2, `UPnP` (`HighID`) y `OP_FILESTATUS`.
 - **Pensado para aparatos con poco disco duro:** combina **ventana deslizante + liberación *sparse* (`fallocate PUNCH_HOLE`)** en `ext4`, permitiendo reproducir películas grandes (`>4 GiB`) en un Mi Box o Fire TV con muy poco espacio libre sin llenar el dispositivo.
 - **Todo en uno desde el móvil:** aunque su corazón es **`ed2k://`**, también abre **BitTorrent** (`magnet:` y `.torrent` con DHT/PEX), **AceStream** y **listas M3U / M3U8**. Todo se gestiona desde una **Web local (puerto `28473`) con código QR** y botones de **Pegar** sin usar el mando de la TV.
-- **Base técnica sólida y estable:** proxy HTTP `Range` con control de saltos, motores aislados en `service.py` (evita crashes de hilos en Kodi), **64 tests unitarios** y repositorio oficial con actualizaciones automáticas.
+- **Base técnica sólida y estable:** proxy HTTP `Range` con control de saltos, motores aislados en `service.py` (evita crashes de hilos en Kodi), **77 tests unitarios** y repositorio oficial con actualizaciones automáticas.
 
 | Capacidad | Otros add-ons | eMulek |
 | --- | :---: | :---: |
@@ -156,6 +156,7 @@ https://salamanderken.github.io/eMulek/
 - ***"No se pudo conectar al repositorio"***: Si tenías instalada la versión `1.0.0`, instala `repository.emulek-1.0.1.zip` encima y reinicia Kodi para limpiar la caché del repositorio.
 - **Estado `LowID`**: Si tu router tiene doble NAT (IP WAN privada `192.168.x.x`), UPnP solo abrirá el puerto en el router secundario. Abre el puerto TCP `4662` y UDP `4672` hacia tu dispositivo en el router principal.
 - **Poco espacio en Android TV / Fire TV**: Activa la limpieza automática al detener o pulsa **Limpiar archivos .part ahora** en Ajustes o en la web local.
+- **Uso en móvil o tablet (Android / iOS)**: eMulek está pensado principalmente para **Android TV / Fire TV / PC** con la web abierta desde otro dispositivo. Si instalas Kodi en el mismo móvil o tablet y cambias al navegador para abrir la web local, el sistema puede suspender Kodi en segundo plano y cortar la conexión (especialmente en iOS/iPadOS). Para usarlo cómodamente en móvil/tablet: usa **pantalla dividida** (tablets Android), abre la web desde **otro dispositivo**, o usa el menú propio del add-on dentro de Kodi. En Android también ayuda configurar la batería de Kodi en **«Sin restricciones»**.
 
 ---
 
@@ -166,10 +167,6 @@ Si **eMulek** te resulta útil y quieres apoyar su desarrollo, puedes invitarme 
 ## Historial de cambios
 
 Consulta [CHANGELOG.md](CHANGELOG.md) para ver todas las versiones y mejoras.
-
-## Aviso legal
-
-**eMulek** es una herramienta de software neutral y de código abierto para la reproducción de flujos y protocolos P2P/streaming (`ed2k://`, `magnet:`, `.torrent`, `acestream://`, `M3U`/`M3U8`). El add-on **no aloja, indexa, busca ni proporciona ningún tipo de contenido**, ni incluye enlaces o listas de terceros. Cada usuario es exclusivamente responsable de los enlaces que añade y reproduce, así como de cumplir la legislación vigente sobre derechos de autor en su país.
 
 ## Aviso legal
 
