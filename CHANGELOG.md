@@ -6,6 +6,9 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.4.3 (2026-12-28)
+- **AceStream:** añadido bucle de *prebuffer* en vivo en el diálogo de progreso (estado, pares, velocidad `kB/s` y progreso) antes de lanzar el reproductor, con cancelación rápida y `stop_stream` automático si se aborta.
+
 ## `plugin.video.emulek` — v0.4.2 (2026-12-28)
 - **Listas M3U en Web UI:** cancelación real de descarga/parseo (`M3uCancelled` + `cancel_event`), reporte de progreso adaptativo, **renombrado de listas guardadas** (`on_rename_m3u`) y **escritura atómica** (`tmp` + `os.replace`) para evitar corrupción de datos.
 
