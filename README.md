@@ -4,7 +4,7 @@
   <p><strong>Streaming directo de enlaces <code>ed2k://</code> de eMule en Kodi 19+ (también compatible con <code>magnet:</code>, <code>.torrent</code> y <code>acestream://</code>).</strong></p>
 
   <p>
-    <a href="https://github.com/salamanderken/eMulek/releases"><img src="https://img.shields.io/badge/plugin-v0.3.3-2ea44f?style=flat-square" alt="Plugin v0.3.3" /></a>
+    <a href="https://github.com/salamanderken/eMulek/releases"><img src="https://img.shields.io/badge/plugin-v0.3.4-2ea44f?style=flat-square" alt="Plugin v0.3.4" /></a>
     <a href="https://github.com/salamanderken/eMulek/raw/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip"><img src="https://img.shields.io/badge/repository-v1.0.1-0969da?style=flat-square" alt="Repository v1.0.1" /></a>
     <img src="https://img.shields.io/badge/Kodi-19%2B%20(Matrix%20%7C%20Nexus%20%7C%20Omega)-17b2e7?style=flat-square&logo=kodi&logoColor=white" alt="Kodi 19+" />
     <img src="https://img.shields.io/badge/Python-3.x%20(puro)-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3" />
@@ -84,7 +84,7 @@ Para torrents siempre han existido opciones como Elementum o Torrenter, pero par
 | Componente | Versión | Descarga |
 | --- | --- | --- |
 | **Repositorio eMulek** (recomendado) | `1.0.1` | [`repository.emulek-1.0.1.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip) |
-| **Add-on eMulek** (instalación directa) | `0.3.3` | [`plugin.video.emulek-0.3.3.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.3.3.zip) |
+| **Add-on eMulek** (instalación directa) | `0.3.4` | [`plugin.video.emulek-0.3.4.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.3.4.zip) |
 
 ---
 
@@ -108,7 +108,7 @@ https://salamanderken.github.io/eMulek/
 ### Opción 2: Descarga directa del repositorio o del add-on
 
 - **Repositorio:** descarga [`repository.emulek-1.0.1.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip) e instálalo desde **Instalar desde un archivo .zip**.
-- **Add-on directo:** descarga [`plugin.video.emulek-0.3.3.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.3.3.zip) e instálalo desde **Instalar desde un archivo .zip**.
+- **Add-on directo:** descarga [`plugin.video.emulek-0.3.4.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.3.4.zip) e instálalo desde **Instalar desde un archivo .zip**.
 
 ---
 
@@ -132,7 +132,7 @@ https://salamanderken.github.io/eMulek/
 │   ├── addons.xml.md5
 │   └── zips/
 │       ├── plugin.video.emulek/
-│       │   └── plugin.video.emulek-0.3.3.zip
+│       │   └── plugin.video.emulek-0.3.4.zip
 │       └── repository.emulek/
 │           └── repository.emulek-1.0.1.zip
 ├── repository.emulek/

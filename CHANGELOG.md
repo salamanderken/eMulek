@@ -6,6 +6,10 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.3.4 (2026-12-28)
+- **Listas M3U / IPTV / VOD gigantes:** límite ampliado a **`200 MB`**, `timeout=120 s` y lectura por bloques de `256 KiB`.
+- **Paginación y filtrado en servidor en la Web UI** (`_m3u_groups` y `_page_m3u_entries` por búsqueda, grupo, `offset` y `limit`), evitando bloquear el navegador del móvil en listas con miles de canales.
+
 ## `plugin.video.emulek` — v0.3.3 (2026-12-28)
 - **Diálogo QR en Kodi (`_QrDialog`):** añadido fondo oscuro opaco y tarjeta centrada con borde sutil (`_ensure_solid_bmp`), evitando que el texto del menú de Kodi se transparente por detrás del código QR y la URL.
 - Añadidas capturas reales del menú principal y el diálogo QR de Kodi al `README.md`.
