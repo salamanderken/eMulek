@@ -43,6 +43,15 @@ Para torrents siempre han existido opciones como Elementum o Torrenter, pero par
 
 ---
 
+## Capturas de pantalla
+
+<div align="center">
+  <img src="docs/screenshots/web-ui-desktop.png" alt="Interfaz web remota de eMulek" width="760" />
+  <p><em>Web local de eMulek (puerto <code>28473</code>): pega enlaces <code>ed2k://</code>, <code>magnet:</code> o <code>acestream://</code>, sube <code>.torrent</code>, carga listas <strong>M3U / M3U8</strong> y controla el historial con etiquetas por tipo.</em></p>
+</div>
+
+---
+
 ## Características principales
 
 - **Optimizado para dispositivos con poco disco duro / almacenamiento** (Android TV, Fire TV, Xiaomi Mi Box):
