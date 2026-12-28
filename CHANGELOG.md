@@ -6,6 +6,11 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.3.0 (2026-12-28)
+- **Soporte de listas M3U / M3U8 en la Web local:** nuevo módulo `resources/lib/m3u.py` con parser de `#EXTINF`, grupos, logos y cabeceras `#EXTVLCOPT` (límite de seguridad `5 MiB`), compatible con entradas `ed2k://`, `magnet:?`, `acestream://` y streams `http/https/rtmp/rtsp/mms/udp`.
+- Integración completa en `service.py`, `web_ui.py` y la interfaz web para cargar, filtrar y reproducir canales/enlaces de listas M3U/M3U8 directamente en Kodi.
+- Nuevos tests unitarios en `tests/test_m3u.py`.
+
 ## `plugin.video.emulek` — v0.2.0 (2026-12-28)
 - **Salto a rama `0.2.x` (SemVer):** consolida los motores autónomos **ED2K** (Kad2, RC4, UPnP, `OP_FILESTATUS`), **BitTorrent** (`magnet:`, `.torrent`, DHT, PEX, TCP entrante), **AceStream** (externo), optimización para **dispositivos con poco almacenamiento** (ventana deslizante + *hole-punching*), **Web UI + QR**, gestión de historial y limpieza de temporales.
 - **Puerto de la Web local más estable:** nuevo puerto fijo poco común **`28473`** (en lugar de `65221`) con **fallback automático** si ya está ocupado por otra aplicación en Kodi / Android TV.

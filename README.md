@@ -4,7 +4,7 @@
   <p><strong>Streaming directo de enlaces <code>ed2k://</code> de eMule en Kodi 19+ (también compatible con <code>magnet:</code>, <code>.torrent</code> y <code>acestream://</code>).</strong></p>
 
   <p>
-    <a href="https://github.com/salamanderken/eMulek/releases"><img src="https://img.shields.io/badge/plugin-v0.2.0-2ea44f?style=flat-square" alt="Plugin v0.2.0" /></a>
+    <a href="https://github.com/salamanderken/eMulek/releases"><img src="https://img.shields.io/badge/plugin-v0.3.0-2ea44f?style=flat-square" alt="Plugin v0.3.0" /></a>
     <a href="https://github.com/salamanderken/eMulek/raw/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip"><img src="https://img.shields.io/badge/repository-v1.0.1-0969da?style=flat-square" alt="Repository v1.0.1" /></a>
     <img src="https://img.shields.io/badge/Kodi-19%2B%20(Matrix%20%7C%20Nexus%20%7C%20Omega)-17b2e7?style=flat-square&logo=kodi&logoColor=white" alt="Kodi 19+" />
     <img src="https://img.shields.io/badge/Python-3.x%20(puro)-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3" />
@@ -40,7 +40,7 @@ Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** 
   - Liberación *sparse* automática en dispositivos con poco espacio libre (*low-disk hole-punch*).
 - **Soporte AceStream (externo)** — reproduce enlaces `acestream://`, URLs `/ace/getstream` / `/ace/manifest.m3u8` o hashes hex de 40 caracteres vía Ace Stream Engine (puerto `6878`), en MPEG-TS o HLS con telemetría y parada automática.
 - **Proxy HTTP local con bloqueo por `Range` (`206 Partial Content`)** — prioriza los bloques donde adelantas la reproducción.
-- **Web remota local + código QR en pantalla** — pega enlaces `ed2k://`, `magnet:` o `acestream://` (individuales o multilínea) o sube archivos `.torrent` desde el móvil sin usar el mando de la TV. Etiquetas y contadores **eMule / Torrent / Magnet / AceStream** en el historial.
+- **Web remota local + código QR en pantalla** — pega enlaces `ed2k://`, `magnet:` o `acestream://` (individuales o multilínea), sube archivos `.torrent` o **carga listas M3U / M3U8** (por URL o archivo) desde el móvil sin usar el mando de la TV. Etiquetas y contadores **eMule / Torrent / Magnet / AceStream** en el historial.
 - **Modo `amuled` externo opcional** — compatible con `amulecmd` si ya tienes aMule corriendo en un NAS o servidor.
 - **Limpieza integrada** — borrado de archivos `.part` y `.part.met` al iniciar, al detener o manualmente desde el menú, Ajustes o la web local.
 
@@ -51,7 +51,7 @@ Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** 
 | Componente | Versión | Descarga |
 | --- | --- | --- |
 | **Repositorio eMulek** (recomendado) | `1.0.1` | [`repository.emulek-1.0.1.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip) |
-| **Add-on eMulek** (instalación directa) | `0.2.0` | [`plugin.video.emulek-0.2.0.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.2.0.zip) |
+| **Add-on eMulek** (instalación directa) | `0.3.0` | [`plugin.video.emulek-0.3.0.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.3.0.zip) |
 
 ---
 
@@ -75,7 +75,7 @@ https://salamanderken.github.io/eMulek/
 ### Opción 2: Descarga directa del repositorio o del add-on
 
 - **Repositorio:** descarga [`repository.emulek-1.0.1.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/repository.emulek/repository.emulek-1.0.1.zip) e instálalo desde **Instalar desde un archivo .zip**.
-- **Add-on directo:** descarga [`plugin.video.emulek-0.2.0.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.2.0.zip) e instálalo desde **Instalar desde un archivo .zip**.
+- **Add-on directo:** descarga [`plugin.video.emulek-0.3.0.zip`](https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/zips/plugin.video.emulek/plugin.video.emulek-0.3.0.zip) e instálalo desde **Instalar desde un archivo .zip**.
 
 ---
 
@@ -99,7 +99,7 @@ https://salamanderken.github.io/eMulek/
 │   ├── addons.xml.md5
 │   └── zips/
 │       ├── plugin.video.emulek/
-│       │   └── plugin.video.emulek-0.2.0.zip
+│       │   └── plugin.video.emulek-0.3.0.zip
 │       └── repository.emulek/
 │           └── repository.emulek-1.0.1.zip
 ├── repository.emulek/
