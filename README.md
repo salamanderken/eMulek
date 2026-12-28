@@ -23,6 +23,26 @@ Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** 
 
 ---
 
+## ¿Por qué eMulek? (Qué lo hace diferente)
+
+Para torrents siempre han existido opciones como Elementum o Torrenter, pero para **enlaces `ed2k://` (eMule)** en Kodi lo habitual era montar un `amuled` aparte en un NAS o PC — algo muy incómodo o inviable en Android TV / Fire TV. **eMulek** resuelve eso de raíz:
+
+- **Sin instalar aMule aparte (Python puro):** motor ED2K completo integrado en el propio add-on (sin binarios compilados ni servidores externos). Funciona en cualquier **Kodi 19+** (Android TV, Fire TV, Windows, Linux) con `Kad2`, `RC4`, `server.met`, *Source Exchange* v2, `UPnP` (`HighID`) y `OP_FILESTATUS`.
+- **Pensado para aparatos con poco disco duro:** combina **ventana deslizante + liberación *sparse* (`fallocate PUNCH_HOLE`)** en `ext4`, permitiendo reproducir películas grandes (`>4 GiB`) en un Mi Box o Fire TV con muy poco espacio libre sin llenar el dispositivo.
+- **Todo en uno desde el móvil:** aunque su corazón es **`ed2k://`**, también abre **BitTorrent** (`magnet:` y `.torrent` con DHT/PEX), **AceStream** y **listas M3U / M3U8**. Todo se gestiona desde una **Web local (puerto `28473`) con código QR** y botones de **Pegar** sin usar el mando de la TV.
+- **Base técnica sólida y estable:** proxy HTTP `Range` con control de saltos, motores aislados en `service.py` (evita crashes de hilos en Kodi), **64 tests unitarios** y repositorio oficial con actualizaciones automáticas.
+
+| Capacidad | Otros add-ons | eMulek |
+| --- | :---: | :---: |
+| Streaming directo `ed2k://` sin `amuled` externo | ❌ | ✅ |
+| Funciona en Android TV / Fire TV (Python puro) | ⚠️ Requiere binario/NAS | ✅ |
+| Liberación automática de espacio (`PUNCH_HOLE`) | ❌ | ✅ |
+| `magnet:` / `.torrent` (DHT + PEX) | ✅ | ✅ |
+| `AceStream` y listas `M3U / M3U8` | ❌ | ✅ |
+| Web local con QR + gestión desde el móvil | ⚠️ Variable | ✅ |
+
+---
+
 ## Características principales
 
 - **Optimizado para dispositivos con poco disco duro / almacenamiento** (Android TV, Fire TV, Xiaomi Mi Box):
