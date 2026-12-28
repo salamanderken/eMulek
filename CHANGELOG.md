@@ -6,6 +6,10 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.3.1 (2026-12-28)
+- **Mejoras en listas M3U / M3U8:** límite ampliado a **`50 MB`**, `timeout=60 s`, descompresión **`gzip`** automática, `User-Agent: VLC/3.0.20 LibVLC/3.0.20` y cuerpo JSON de hasta **`32 MB`** en la Web UI.
+- **Reproducción de streams más rápida:** nuevo helper `detect_stream_mime()` para informar el tipo MIME a Kodi y evitar sondas `HEAD` / `Content-Lookup` innecesarias (`.m3u8`, `.ts`, `.mp4`, `.mkv`, `.mpd`).
+
 ## `plugin.video.emulek` — v0.3.0 (2026-12-28)
 - **Soporte de listas M3U / M3U8 en la Web local:** nuevo módulo `resources/lib/m3u.py` con parser de `#EXTINF`, grupos, logos y cabeceras `#EXTVLCOPT` (límite de seguridad `5 MiB`), compatible con entradas `ed2k://`, `magnet:?`, `acestream://` y streams `http/https/rtmp/rtsp/mms/udp`.
 - Integración completa en `service.py`, `web_ui.py` y la interfaz web para cargar, filtrar y reproducir canales/enlaces de listas M3U/M3U8 directamente en Kodi.
