@@ -6,6 +6,10 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.3.3 (2026-12-28)
+- **Diálogo QR en Kodi (`_QrDialog`):** añadido fondo oscuro opaco y tarjeta centrada con borde sutil (`_ensure_solid_bmp`), evitando que el texto del menú de Kodi se transparente por detrás del código QR y la URL.
+- Añadidas capturas reales del menú principal y el diálogo QR de Kodi al `README.md`.
+
 ## `plugin.video.emulek` — v0.3.2 (2026-12-28)
 - **Web local:** añadido botón **«Pegar»** en el campo de enlaces (añadiendo en nueva línea si ya hay contenido) y en el campo de URL **M3U / M3U8**, usando `navigator.clipboard.readText()` con fallback a `execCommand('paste')` y aviso claro si el navegador bloquea el portapapeles sobre HTTP.
 
