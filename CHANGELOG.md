@@ -6,6 +6,9 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.3.2 (2026-12-28)
+- **Web local:** añadido botón **«Pegar»** en el campo de enlaces (añadiendo en nueva línea si ya hay contenido) y en el campo de URL **M3U / M3U8**, usando `navigator.clipboard.readText()` con fallback a `execCommand('paste')` y aviso claro si el navegador bloquea el portapapeles sobre HTTP.
+
 ## `plugin.video.emulek` — v0.3.1 (2026-12-28)
 - **Mejoras en listas M3U / M3U8:** límite ampliado a **`50 MB`**, `timeout=60 s`, descompresión **`gzip`** automática, `User-Agent: VLC/3.0.20 LibVLC/3.0.20` y cuerpo JSON de hasta **`32 MB`** en la Web UI.
 - **Reproducción de streams más rápida:** nuevo helper `detect_stream_mime()` para informar el tipo MIME a Kodi y evitar sondas `HEAD` / `Content-Lookup` innecesarias (`.m3u8`, `.ts`, `.mp4`, `.mkv`, `.mpd`).
