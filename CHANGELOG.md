@@ -6,6 +6,10 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.5.1 (2026-12-29)
+- **Multiidioma (Kodi):** restaurado el sufijo `(Ko-fi · entrar para QR)` en la opción de invitar a un café en los 6 idiomas (`es`, `en`, `fr`, `de`, `it`, `pt`).
+- **Web UI (móvil):** mejorada la maquetación responsive de las listas M3U guardadas en pantallas `<= 600 px` y botón **«Probar lista»** más compacto en todos los idiomas.
+
 ## `plugin.video.emulek` — v0.5.0 (2026-12-28)
 - **Soporte multiidioma completo (`resources/lib/i18n.py`):** añadido **Español** (`es_es`, `es_mx`, `es_ar`), **Inglés** (`en_gb`), **Francés** (`fr_fr`), **Alemán** (`de_de`), **Italiano** (`it_it`) y **Portugués** (`pt_pt`, `pt_br`) con detección automática de idioma en Kodi y selector manual `ui_language` en Ajustes y en la **Web UI**.
 - **AceStream:** si el canal termina el *prebuffer* sin pares disponibles, muestra un aviso claro (`Canal sin pares o no disponible`) y detiene el stream limpiamente.
