@@ -17,7 +17,7 @@
 
 ## ¿Qué es eMulek?
 
-**eMulek** (`plugin.video.emulek`) es un add-on de vídeo para **Kodi 19+** (Android TV, Fire TV, Windows, Linux) inspirado en Torrenter/Elementum centrado en la reproducción directa de enlaces **`ed2k://` de eMule** mediante un motor ED2K autónomo en Python puro (sin instalar aMule aparte), además de soporte opcional para `amuled` externo. Está **optimizado para dispositivos con poco almacenamiento** (Android TV / Fire TV / Xiaomi Mi Box) mediante ventana deslizante y liberación automática de espacio ya reproducido, y también permite abrir enlaces **`magnet:`**, archivos **`.torrent`** y enlaces/hashes **`AceStream`**.
+**eMulek** te permite **reproducir en streaming enlaces `ed2k://` de eMule directamente en Kodi 19+**, sin instalar aMule aparte (motor en Python puro), y además soporta **`magnet:`**, **`.torrent`**, **`AceStream`** y **listas M3U**. Está **optimizado para dispositivos con poco almacenamiento** (Android TV, Fire TV, Xiaomi Mi Box) mediante ventana deslizante y liberación automática de espacio ya reproducido, e incluye web remota con código QR. (`plugin.video.emulek`, inspirado en Torrenter/Elementum, con soporte opcional para `amuled` externo.)
 
 Este repositorio aloja el **repositorio oficial de Kodi (`repository.emulek`)** para instalar y mantener actualizado el add-on automáticamente desde tu TV.
 
