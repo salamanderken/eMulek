@@ -3,25 +3,35 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>eMulek — Add-on de Kodi para enlaces ed2k://, magnet:, .torrent y AceStream</title>
-  <meta name="description" content="eMulek es un add-on gratuito para Kodi 19+ para reproducir en streaming enlaces ed2k:// de eMule en Python puro, optimizado para dispositivos con poco espacio (Android TV / Fire TV / Mi Box). También compatible con magnet:, .torrent y AceStream." />
-  <meta name="keywords" content="eMulek, Kodi, add-on Kodi, repositorio Kodi, ed2k, eMule, magnet, torrent, BitTorrent, AceStream, streaming" />
+  <title>eMulek — Add-on de Kodi para enlaces ed2k:// de eMule</title>
+  <meta name="description" content="eMulek es un add-on gratuito para Kodi 19+ para reproducir en streaming enlaces ed2k:// de eMule en Python puro, optimizado para dispositivos con poco espacio (Android TV / Fire TV / Mi Box)." />
+  <meta name="keywords" content="eMulek, Kodi, add-on Kodi, repositorio Kodi, ed2k, eMule, streaming" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="5jBKYSbpGUhAenIQ5yjPd2MMOKc3JzmTCS6M-JU28lk" />
   <link rel="canonical" href="https://salamanderken.github.io/eMulek/" />
-  <link rel="icon" type="image/png" href="repository.emulek/icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="https://salamanderken.github.io/eMulek/repository.emulek/icon.png" />
+  <link rel="shortcut icon" type="image/png" href="https://salamanderken.github.io/eMulek/repository.emulek/icon.png" />
+  <link rel="apple-touch-icon" href="https://salamanderken.github.io/eMulek/repository.emulek/icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="eMulek" />
-  <meta property="og:title" content="eMulek — Streaming ed2k://, magnet:, .torrent y AceStream en Kodi" />
-  <meta property="og:description" content="Repositorio oficial de Kodi 19+ para instalar eMulek: reproducción directa de enlaces ed2k:// de eMule en Python puro, optimizado para poco espacio (también compatible con magnet:, .torrent y AceStream)." />
+  <meta property="og:title" content="eMulek — Streaming ed2k:// de eMule en Kodi" />
+  <meta property="og:description" content="Repositorio oficial de Kodi 19+ para instalar eMulek: reproducción directa de enlaces ed2k:// de eMule en Python puro, optimizado para dispositivos con poco espacio." />
   <meta property="og:url" content="https://salamanderken.github.io/eMulek/" />
   <meta property="og:image" content="https://salamanderken.github.io/eMulek/docs/social-preview.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="eMulek — Add-on y repositorio oficial de Kodi" />
-  <meta name="twitter:description" content="Streaming directo de enlaces ed2k:// de eMule en Kodi 19+, optimizado para dispositivos con poco almacenamiento (también compatible con magnet:, .torrent y AceStream)." />
+  <meta name="twitter:description" content="Streaming directo de enlaces ed2k:// de eMule en Kodi 19+, optimizado para dispositivos con poco almacenamiento." />
   <meta name="twitter:image" content="https://salamanderken.github.io/eMulek/docs/social-preview.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "eMulek",
+    "url": "https://salamanderken.github.io/eMulek/"
+  }
+  </script>
   <style>
     :root {
       color-scheme: dark;
@@ -159,7 +169,7 @@
       <img src="repository.emulek/icon.png" alt="eMulek" />
       <div>
         <h1>eMulek — Fuente Kodi</h1>
-        <p class="subtitle">Streaming directo de enlaces <code>ed2k://</code> en Kodi 19+, optimizado para dispositivos con poco espacio (también compatible con <code>magnet:</code>, <code>.torrent</code> y <code>acestream://</code>).</p>
+        <p class="subtitle">Streaming directo de enlaces <code>ed2k://</code> en Kodi 19+, optimizado para dispositivos con poco espacio.</p>
       </div>
     </header>
 
@@ -171,7 +181,7 @@
           <span class="tag rec">Repositorio (recomendado)</span>
         </li>
         <li>
-          <a href="plugin.video.emulek-0.5.1.zip">plugin.video.emulek-0.5.1.zip</a>
+          <a href="plugin.video.emulek-0.5.2.zip">plugin.video.emulek-0.5.2.zip</a>
           <span class="tag">Add-on directo</span>
         </li>
       </ul>
@@ -182,8 +192,8 @@
       <ol style="list-style: disc;">
         <li><strong>Streaming directo <code>ed2k://</code> sin instalar aMule aparte:</strong> motor ED2K autónomo en Python puro (Kad2, RC4, UPnP, Source Exchange v2) para cualquier Kodi 19+.</li>
         <li><strong>Optimizado para poco disco duro:</strong> ventana deslizante y liberación automática de espacio ya reproducido (<code>fallocate PUNCH_HOLE</code>), ideal para Android TV, Fire TV y Mi Box.</li>
-        <li><strong>Todo en uno desde el móvil:</strong> además de <code>ed2k://</code>, soporta <code>magnet:</code>, <code>.torrent</code> (DHT/PEX), <strong>AceStream</strong> y listas <strong>M3U / M3U8</strong> mediante Web local (puerto <code>28473</code>) + QR.</li>
-        <li><strong>Estable y probado:</strong> proxy HTTP <code>Range</code> con control de saltos, motores aislados en <code>service.py</code>, 77 tests unitarios y actualizaciones automáticas.</li>
+        <li><strong>Envío rápido desde el móvil:</strong> pega enlaces <code>ed2k://</code> desde la Web local (puerto <code>28473</code>) + QR sin escribir con el mando.</li>
+        <li><strong>Estable y probado:</strong> proxy HTTP <code>Range</code> con control de saltos, motores aislados en <code>service.py</code>, 80 tests unitarios y actualizaciones automáticas.</li>
       </ol>
       <p style="margin-top: 12px; color: var(--muted); font-size: 0.92rem;"><strong>Uso en móvil o tablet (Android / iOS):</strong> eMulek está pensado principalmente para Android TV, Fire TV y PC con la web abierta desde otro dispositivo. Si cambias de Kodi al navegador en el mismo móvil o tablet, el sistema puede suspender Kodi en segundo plano y cortar la web (especialmente en iOS/iPadOS). Usa <strong>pantalla dividida</strong> (tablets Android), abre la web desde <strong>otro dispositivo</strong> o utiliza el menú del add-on dentro de Kodi. En Android también ayuda poner la batería de Kodi en <em>«Sin restricciones»</em>.</p>
     </section>

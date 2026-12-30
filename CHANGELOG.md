@@ -6,6 +6,13 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.5.2 (2026-12-30)
+- **Corregida espera de 20 s tras llenar el buffer y cierre prematuro al arrancar vídeos MKV/MP4 (`Buffermode 4` / `CFileCache`):**
+  - `http_proxy.py`: las sondas de índice al final del archivo (`Cues` de Matroska / `moov` de MP4 en los últimos `8 MiB`) ahora notifican `on_probe_request` inmediatamente en lugar de quedarse bloqueadas sin avisar al motor (lo que provocaba timeout de 20 s en `CCurlFile` y que `CFileCache` marcara `EndOfInput()`, cerrando el vídeo a los ~2 s).
+  - `ed2k_engine.py` y `bt_engine.py`: nuevo `prioritize_probe()` no destructivo (descarga con prioridad máxima y *endgame* los bloques del índice EOF sin mover el cabezal de reproducción secuencial), prefetch automático del final desde `2 MiB` (antes `16 MiB`, superior al buffer por defecto de `15 MiB`) aunque `_priority_offset` avance, y alineación estricta a límites de parte ED2K (`9,28 MiB`).
+  - `plugin.py`: verificación/espera breve del índice final durante el prebuffer y seguimiento de actividad real del cliente HTTP (`session.is_client_active`) para no cerrar el proxy durante aperturas o *seeks* largos.
+- **Validación de formatos reproducibles (`ed2k.py`):** rechazo inmediato con mensaje claro si se envía un enlace `ed2k://` no multimedia (p. ej. `.pdf`, `.zip`, `.exe`).
+
 ## `plugin.video.emulek` — v0.5.1 (2026-12-29)
 - **Multiidioma (Kodi):** restaurado el sufijo `(Ko-fi · entrar para QR)` en la opción de invitar a un café en los 6 idiomas (`es`, `en`, `fr`, `de`, `it`, `pt`).
 - **Web UI (móvil):** mejorada la maquetación responsive de las listas M3U guardadas en pantallas `<= 600 px` y botón **«Probar lista»** más compacto en todos los idiomas.
