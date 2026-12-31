@@ -6,6 +6,19 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.6.0 (2026-12-31)
+- **Persistencia y recarga de mejores fuentes (*Save/Load Sources*):**
+  - `ed2k_engine.py`: guarda en `<hash>.part.ranges.json` los 40 mejores pares clasificados por bytes subidos, `UserHash` y soporte RC4, priorizándolos al reanudar un vídeo para arrancar a máxima velocidad de inmediato.
+  - `bt_engine.py`: nuevo estado `<hash>.part.bt_state.json` que conserva piezas SHA-1 ya verificadas y los 40 mejores pares IPv4/IPv6 para reanudación instantánea (incluido en `cleanup.py`).
+- **Kad2 endurecido con `nodes.dat` vivo persistente + DirectCallback UDP (`kad.py`):**
+  - Filtro anti-Sybil de máximo **1 nodo por subred `/24`**, medición de RTT, oleadas adaptativas (`0,40 s`–`1,15 s`) y escritura atómica en `nodes.dat` v2 de los nodos vivos verificados.
+  - Soporte `OP_DIRECTCALLBACKREQ` (`0x35`) cifrado por UDP para solicitar conexión inversa a fuentes Kad tras firewall (`source_type = 6`).
+- **Mapeo de puertos PCP (RFC 6887) + NAT-PMP (RFC 6886) en paralelo con UPnP (`upnp.py`):**
+  - Carrera paralela entre PCP, NAT-PMP (puerto UDP `5351`) y UPnP IGD con detección de IP pública real frente a CG-NAT (`100.64.0.0/10`) o doble NAT.
+- **BitTorrent IPv6 Dual-Stack (`torrent.py`, `bt_tracker.py`, `bt_dht.py`, `bt_metadata.py`, `bt_engine.py`):**
+  - Soporte completo de `peers6` (BEP 7), trackers HTTP/UDP IPv6, nodos DHT `nodes6` (BEP 32), intercambio PEX `added6` (BEP 11), `ut_metadata` sobre IPv6 y listener TCP dual-stack (`::` + IPv4).
+- **85 tests unitarios** (85/85 OK).
+
 ## `plugin.video.emulek` — v0.5.2 (2026-12-30)
 - **Corregida espera de 20 s tras llenar el buffer y cierre prematuro al arrancar vídeos MKV/MP4 (`Buffermode 4` / `CFileCache`):**
   - `http_proxy.py`: las sondas de índice al final del archivo (`Cues` de Matroska / `moov` de MP4 en los últimos `8 MiB`) ahora notifican `on_probe_request` inmediatamente en lugar de quedarse bloqueadas sin avisar al motor (lo que provocaba timeout de 20 s en `CCurlFile` y que `CFileCache` marcara `EndOfInput()`, cerrando el vídeo a los ~2 s).
