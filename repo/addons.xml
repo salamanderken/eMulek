@@ -2,7 +2,7 @@
 <addons>
 <addon id="plugin.video.emulek"
        name="eMulek"
-       version="0.6.0"
+       version="0.6.2"
        provider-name="kenyto">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
@@ -12,6 +12,7 @@
     </extension>
     <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
+        <reuselanguageinvoker>true</reuselanguageinvoker>
         <summary lang="es_ES">Reproduce vídeos desde enlaces ed2k://, magnet:, archivos .torrent y AceStream</summary>
         <summary lang="en_GB">Stream videos from ed2k://, magnet: links, .torrent files, and AceStream</summary>
         <description lang="es_ES">Add-on para Kodi estilo Torrenter/Elementum centrado en enlaces ed2k:// de eMule (también compatible con magnet:, .torrent y AceStream). Motores autónomos en Python puro: ED2K (Kad2, ofuscación RC4, server.met, Source Exchange v2) y BitTorrent (BEP 3, DHT BEP 5, PEX, ut_metadata BEP 9/10), o aMule externo. Optimizado para dispositivos con poco almacenamiento (Android TV / Fire TV / Mi Box) mediante ventana deslizante y liberación automática de espacio ya reproducido, con proxy HTTP local Range y web local con QR.</description>

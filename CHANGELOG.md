@@ -6,6 +6,22 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.6.2 (2026-12-31)
+- **Corregido definitivamente el cierre `SIGSEGV` al pulsar Atrás dos veces durante la reproducción en Android TV (Kodi 21.2 ARM 32-bit):**
+  - `plugin.py`: los elementos del **Historial** se reproducen ahora en modo directo (`direct="1"`, sin `IsPlayable="true"` ni `setResolvedUrl`). Esto evita que Kodi relance en segundo plano `GetDirectory(?action=history)` + `DialogBusy.xml` al salir de pantalla completa y elimine la condición de carrera con el segundo Atrás rápido.
+  - `plugin.py`: las actualizaciones periódicas de `DialogProgressBG` (ED2K, BitTorrent y AceStream) solo se envían cuando la interfaz está en pantalla completa o en OSD/progreso (`12005`, `12901`, `10138`, `10142`), evitando colisiones en el hilo gráfico durante las transiciones de ventana `VideoFullScreen` → `MyVideoNav`.
+  - Verificado en vivo en Xiaomi Box (`MiTV-AFMU0`, Android 14): **10/10 rondas** de doble Atrás rápido (`0,30 s`–`0,70 s`) superadas sin ningún cierre (`v0.6.1` caía en la ronda 1).
+- **Web local (`service.py`, `web_ui.py`, `resources/web/index.html`):**
+  - Al subir un archivo `.torrent` desde la Web local, ahora solo se guarda en el **Historial** (sin reproducirlo automáticamente ni cerrar el QR).
+  - Añadida insignia dinámica con la versión instalada del add-on junto al título `eMulek para Kodi` (servida vía `/api/status` desde `addon.xml`).
+
+## `plugin.video.emulek` — v0.6.1 (2026-12-31)
+- **Corregido cierre inesperado (`SIGSEGV`) de Kodi al pulsar Atrás dos veces reproduciendo un torrent en Android TV:**
+  - `addon.xml` + `plugin.py`: activado `<reuselanguageinvoker>true</reuselanguageinvoker>` junto con caché de instancia `xbmcaddon.Addon` e IP local (`_get_lan_ip`), evitando crear/destruir subintérpretes CPython (`Py_NewInterpreter` / `Py_EndInterpreter`) y eliminando el bloqueo `DialogBusy` de ~1,5 s al navegar hacia atrás mientras el motor de streaming está activo.
+  - `bt_tracker.py`, `bt_metadata.py`, `upnp.py`: reemplazado `concurrent.futures.ThreadPoolExecutor` por colas ligeras `queue.Queue` + `threading.Thread(..., daemon=True)`, evitando hooks globales `atexit` incompatibles con subintérpretes embebidos en Kodi 21 (CPython 3.11).
+  - `bt_engine.py`: reducido el bloqueo del GIL en dispositivos ARM de 32 bits mediante ruta rápida `0xFF` para *bitfields* de *seeders*, enfriamiento de selección en vacío (`next_pick_at`) y límite ajustado de pares concurrentes (`28`).
+- **87 tests unitarios** (87/87 OK).
+
 ## `plugin.video.emulek` — v0.6.0 (2026-12-31)
 - **Persistencia y recarga de mejores fuentes (*Save/Load Sources*):**
   - `ed2k_engine.py`: guarda en `<hash>.part.ranges.json` los 40 mejores pares clasificados por bytes subidos, `UserHash` y soporte RC4, priorizándolos al reanudar un vídeo para arrancar a máxima velocidad de inmediato.
