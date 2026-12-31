@@ -72,6 +72,21 @@
       margin: 0;
       font-size: 1.7rem;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ver {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid #2c5e3a;
+      color: #56d364;
+      vertical-align: middle;
     }
     .subtitle {
       margin: 4px 0 0;
@@ -168,7 +183,7 @@
     <header>
       <img src="repository.emulek/icon.png" alt="eMulek" />
       <div>
-        <h1>eMulek — Fuente Kodi</h1>
+        <h1>eMulek — Fuente Kodi <span class="ver">v0.6.0</span></h1>
         <p class="subtitle">Streaming directo de enlaces <code>ed2k://</code> en Kodi 19+, optimizado para dispositivos con poco espacio.</p>
       </div>
     </header>
