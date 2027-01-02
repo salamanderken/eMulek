@@ -6,6 +6,43 @@ Todos los cambios notables de **eMulek** (`plugin.video.emulek`) y **Repositorio
 - Actualizada la URL oficial del repositorio a `https://raw.githubusercontent.com/salamanderken/eMulek/main/repo/`.
 - Incrementada la versión a `1.0.1` para forzar la actualización limpia desde `1.0.0` en Kodi.
 
+## `plugin.video.emulek` — v0.6.6 (2027-01-02)
+- **Motor BitTorrent alineado con prácticas de clientes modernos (`libtorrent` / `rqbit` / `anacrolix/torrent`):**
+  - `bt_engine.py`:
+    - **Cola de peticiones adaptativa por par** (`compute_adaptive_queue_depth`): escala entre `16` y `128` bloques de `16 KiB` según velocidad EWMA × RTT y límite `reqq` anunciado en BEP 10 (en lugar de `48` fijo).
+    - **Cancelación real (`MSG_CANCEL`)** con seguimiento de dueños por bloque (`block_owners`) en *endgame*, verificación de pieza, completado por WebSeed, *seek* y *snubbing*.
+    - **Velocidad EWMA por par y *snubbing***: los pares atascados bajan su pipeline a `1` petición canario y cancelan/liberan sus bloques para pares rápidos; además se impide duplicar conexiones por IP normalizada (eximiendo loopback) y por `peer_id`.
+    - **BEP 6 Fast Extension** (`HAVE_ALL`, `HAVE_NONE`, `REJECT_REQUEST`, `ALLOWED_FAST`) enviando `MSG_HAVE_NONE` obligatorio tras el handshake para compatibilidad estricta con clientes basados en `libtorrent`.
+    - **Keep-Alive periódico** cada `75 s` de inactividad de envío y ciclo de announce correcto (`started` → periódico respetando `min interval`/`interval` → `completed`).
+  - `bt_mse.py`: **Cifrado MSE/PE bidireccional** (DH 768-bit + RC4-drop1024 reutilizando `RC4Cipher`), con `prefer_plain` por defecto y *fallback* automático a MSE/PE en conexiones salientes (y en resolución `magnet:` BEP 9), prefiriendo `CRYPTO_PLAINTEXT` tras handshake ofuscado cuando ambos lo ofrecen para ahorrar CPU ARM en Android TV.
+  - `bt_webseed.py` + `torrent.py`: **WebSeeds HTTP/HTTPS (BEP 19)** (`url-list` y `&ws=`/`&as=` en `magnet:`) con peticiones `Range` contiguas (hasta `2 MiB`), reserva anti-duplicado entre mirrors y ensamblado/verificación SHA-1 completa en piezas frontera multifichero; también soporte `&x.pe=` en `magnet:`.
+  - `bt_dht.py` + `bt_metadata.py` + `plugin.py`: **caché persistente `dht_nodes.json`** con deduplicación anti-Sybil (`/24` IPv4 y `/48` IPv6), verificación estricta `(tx_id, src_ip, src_port)`, ordenación por RTT, `node_id` persistente y arranque sin DNS cuando hay caché caliente.
+  - `bt_tracker.py`: `numwant=200`, `compact=1`, `no_peer_id=1`, lectura de `min interval` y errores UDP BEP 15 (`action=3`).
+  - `cleanup.py`: limpieza de archivos `.info` / `.info.tmp` de caché de magnets.
+- **Evaluación uTP (BEP 29):** descartado en Python puro sobre ARM 32-bit (`Mi Box`) por sobrecarga del GIL; se prioriza TCP + MSE/PE + WebSeeds + DHT persistente.
+- **Verificación:** `98/98` tests unitarios/integración OK (`tests/test_bt_modern.py`) y prueba real en directo en **Xiaomi Box (`MiTV-AFMU0`, Android 14, Kodi 21.2 Omega)** con magnet de 13 GB (`dht_nodes.json` vivo, reproducción fluida y `0` errores).
+
+## `plugin.video.emulek` — v0.6.5 (2027-01-01)
+- **Corregido bloqueo/congelación de Kodi al abrir magnets grandes con miles de pares:**
+  - `bt_engine.py`: nuevo seguimiento `_connecting_peers` para contabilizar también los hilos en `sock.connect()` dentro del límite `MAX_CONCURRENT_PEERS` (antes solo se contaban pares ya conectados, lo que podía lanzar cientos de hilos simultáneos contra IPs muertas y saturar el GIL/CPU en Mi Box).
+  - `bt_engine.py`: selección **aleatoria** de pares desconocidos (priorizando siempre `good_peers` por bytes recibidos) en lugar de ordenarlos alfabéticamente por IP (`1.x.x.x`, `101.x.x.x`, `102.x.x.x`), y timeout de `connect()` reducido a `2,0 s`.
+
+## `plugin.video.emulek` — v0.6.4 (2027-01-01)
+- **Corregido error «sin pares BEP 9» en magnets grandes (metadatos `> 1 MiB`):**
+  - `bt_metadata.py`: nuevo `_SharedMetadataState` que comparte la descarga de piezas `ut_metadata` (BEP 9) entre **24 pares en paralelo** en lugar de exigir todas las piezas a un único par dentro de `5 s` (en archivos de 13 GB con `67` piezas de `16 KiB` cada par solo alcanzaba a enviar parte de ellas antes de expirar).
+  - `bt_metadata.py` + `plugin.py`: caché local verificada por SHA-1 (`torrents/<HASH>.info`) para abrir instantáneamente cualquier magnet ya resuelto en visitas posteriores, y timeout total ampliado a `45 s`.
+- **88 tests unitarios** (88/88 OK).
+
+## `plugin.video.emulek` — v0.6.3 (2027-01-01)
+- **Optimización importante de velocidad y arranque en enlaces `magnet:` / BitTorrent:**
+  - `bt_metadata.py`: resolución de metadatos BEP 9 en *streaming* (empieza a pedir `ut_metadata` desde el primer tracker que responda en lugar de esperar a que todos terminen/expiren), DHT en paralelo tras 1,5 s si faltan pares, y **`left=1`** en el announce (antes `left=0`, lo que hacía que algunos trackers nos trataran como *seeder* y ocultaran otros *seeders*).
+  - `bt_engine.py`:
+    - Pipeline dinámico de **`16 MiB`** entre todo el enjambre cuando la pieza actual está lista (antes limitado a 8 piezas fijas = solo `2 MiB` en torrents con piezas de `256 KiB` como archivos de 13 GB).
+    - `BT_MAX_INFLIGHT_PER_PEER` ampliado de `24` a **`48`** bloques (`768 KiB` en vuelo por par) y `MAX_CONCURRENT_PEERS` de `28` a **`48`**.
+    - Expulsión rápida de pares atascados (*choked* > 18 s o sin enviar bloques > 15 s) con *cooldown* largo (`90–120 s` para pares caídos vs `15 s` para buenos) para no bloquear huecos con IPs muertas.
+    - *Endgame* urgente desde `1,0 s` (hasta `6` bloques) y DHT disparado cuando hay menos de `6` pares *unchoked*.
+  - `bt_tracker.py`: hasta `16` trackers en paralelo con timeout por defecto de `3,5 s`.
+
 ## `plugin.video.emulek` — v0.6.2 (2026-12-31)
 - **Corregido definitivamente el cierre `SIGSEGV` al pulsar Atrás dos veces durante la reproducción en Android TV (Kodi 21.2 ARM 32-bit):**
   - `plugin.py`: los elementos del **Historial** se reproducen ahora en modo directo (`direct="1"`, sin `IsPlayable="true"` ni `setResolvedUrl`). Esto evita que Kodi relance en segundo plano `GetDirectory(?action=history)` + `DialogBusy.xml` al salir de pantalla completa y elimine la condición de carrera con el segundo Atrás rápido.
